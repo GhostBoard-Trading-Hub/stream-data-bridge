@@ -15,7 +15,6 @@ async function login() {
         "headers": {
             "accept": "application/json",
             "accept-language": "en-US,en;q=0.9",
-            "authorization": "",
             "content-type": "application/json",
             "sec-ch-ua": "\"Not_A Brand\";v=\"8\", \"Chromium\";v=\"120\", \"Opera GX\";v=\"106\"",
             "sec-ch-ua-mobile": "?0",
@@ -23,8 +22,6 @@ async function login() {
             "sec-fetch-dest": "empty",
             "sec-fetch-mode": "cors",
             "sec-fetch-site": "same-site",
-            "Referer": "https://members.blackboxstocks.com/",
-            "origin": "https://members.blackboxstocks.com/",
             "Referrer-Policy": "strict-origin-when-cross-origin",
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 OPR/106.0.0.0 (Edition std-1)"
         },

@@ -1,7 +1,7 @@
 module.exports = {
     apps: [
         {
-            name: "stream-data-bridge",
+            name: "stream-data-bridge-server",
             script: "./src/index.js",
             watch: true,
             env: {
