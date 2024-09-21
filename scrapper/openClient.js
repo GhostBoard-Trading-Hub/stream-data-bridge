@@ -4,7 +4,7 @@ const path = require('path');
 var userAgent = require('user-agents');
 
 (async () => {
-    const browser = await puppeteer.launch({ headless: true, args: ['--disable-web-security'] });
+    const browser = await puppeteer.launch({ headless: true, args: ['--disable-web-security', '--no-sandbox'] });
     const page = await browser.newPage();
 
     await page.setViewport({ width: 1200, height: 800 });
@@ -19,10 +19,6 @@ var userAgent = require('user-agents');
         .on('console', message =>
             console.log(`${message.type().substr(0, 3).toUpperCase()} ${message.text()}`))
         .on('pageerror', ({ message }) => console.log(message))
-        .on('response', response =>
-            console.log(`${response.status()} ${response.url()}`))
-        .on('requestfailed', request =>
-            console.log(`${request.failure().errorText} ${request.url()}`))
 
     await new Promise(() => { });
 

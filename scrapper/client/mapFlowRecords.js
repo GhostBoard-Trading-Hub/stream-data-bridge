@@ -1,13 +1,3 @@
-async function hash(string) {
-    const utf8 = new TextEncoder().encode(string);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', utf8);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    const hashHex = hashArray
-        .map((bytes) => bytes.toString(16).padStart(2, '0'))
-        .join('');
-    return hashHex;
-}
-
 async function mapFlowRecord(record) {
     const newRecord = {
         date: formatDate(record.CreatedDate),
@@ -21,7 +11,7 @@ async function mapFlowRecord(record) {
         strike: record.Strike,
         spot: record.Spot,
         premium: record.Premium,
-        exp: formatDate(record.Expiration),
+        exp: formatDate(record.Expiration, 1),
         color: record.Color,
         iv: record.ImpliedVolatility,
         dte: record.Dte,
@@ -34,9 +24,7 @@ async function mapFlowRecord(record) {
         oi: record.OI,
     };
 
-    console.log(`${newRecord.date} ${newRecord.time}`)
-
-    newRecord.combinedDateTime = new Date(`${newRecord.date} ${newRecord.time}`)
+    newRecord.combinedDateTime = new Date(`${formatDate(record.CreatedDate)} ${newRecord.time}`)
 
     const concatenatedValues = Object.values(newRecord).join("");
 

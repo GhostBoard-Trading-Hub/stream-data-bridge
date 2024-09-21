@@ -13,7 +13,7 @@ const FlowSchema = new mongoose.Schema(
         cp: { type: String, required: true },
         strike: { type: String, required: true },
         spot: { type: String, required: true },
-        premium: { type: String, required: true },
+        premium: { type: Number, required: true },
         exp: { type: String, required: true },
         color: { type: String, required: true },
         iv: { type: String, required: true },
